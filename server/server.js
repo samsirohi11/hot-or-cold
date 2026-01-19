@@ -95,7 +95,7 @@ wss.on("connection", (ws) => {
   });
 });
 
-function handleMessage(ws, message) {
+async function handleMessage(ws, message) {
   switch (message.type) {
     case "register": {
       const { user } = message;
@@ -141,7 +141,11 @@ function handleMessage(ws, message) {
       const client = clients.get(ws);
       if (!client) return;
 
-      const result = gameManager.submitGuess(message.userId, message.word);
+      // submitGuess is now async
+      const result = await gameManager.submitGuess(
+        message.userId,
+        message.word,
+      );
 
       if (result.success) {
         ws.send(

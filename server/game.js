@@ -1,8 +1,11 @@
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
-import { calculateSimilarity, isWordKnown } from "./similarity.js";
-import { getRandomWord } from "./words.js";
+import {
+  calculateSimilarity,
+  isWordKnown,
+  getRandomWord,
+} from "./similarity.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -126,7 +129,8 @@ export class GameManager {
     return { success: true };
   }
 
-  submitGuess(userId, word) {
+  // Now async to support transformer embeddings
+  async submitGuess(userId, word) {
     // Validate player is in game
     const player = this.state.players.find((p) => p.id === userId);
     if (!player) {
@@ -141,16 +145,19 @@ export class GameManager {
     // Normalize word
     const normalizedWord = word.toLowerCase().trim();
 
-    // Check if word is known to the model
+    // Check if word is valid
     if (!isWordKnown(normalizedWord)) {
       return {
         success: false,
-        error: `"${word}" is not recognized. Try another word!`,
+        error: `"${word}" is not a valid word. Use letters only!`,
       };
     }
 
-    // Calculate similarity score
-    const score = calculateSimilarity(normalizedWord, this.state.targetWord);
+    // Calculate similarity score (now async!)
+    const score = await calculateSimilarity(
+      normalizedWord,
+      this.state.targetWord,
+    );
 
     // Store guess
     if (!this.state.guesses[this.state.currentRound]) {
@@ -174,9 +181,9 @@ export class GameManager {
       this.state.guessedThisRound.includes(p.id),
     );
 
-    // Check for winner
+    // Check for winner (score of 0 = exact match, or very close like < 50)
     let winner = null;
-    if (score === 0) {
+    if (score <= 50) {
       winner = player;
     }
 
