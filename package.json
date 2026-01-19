@@ -1,0 +1,23 @@
+{
+  "name": "hot-or-cold",
+  "version": "1.0.0",
+  "description": "Hot or Cold word guessing Discord Activity",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/server.js",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/server.js"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "^1.4.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

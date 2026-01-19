@@ -1,0 +1,558 @@
+/* ===== CSS Variables ===== */
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: rgba(30, 30, 50, 0.8);
+  --bg-input: rgba(40, 40, 70, 0.6);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606070;
+
+  --accent-hot: #ff6b35;
+  --accent-cold: #4fc3f7;
+  --accent-purple: #7c4dff;
+  --accent-success: #4caf50;
+
+  --gradient-hot: linear-gradient(135deg, #ff6b35, #ff8a5b);
+  --gradient-cold: linear-gradient(135deg, #4fc3f7, #81d4fa);
+  --gradient-purple: linear-gradient(135deg, #7c4dff, #b388ff);
+  --gradient-bg: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+
+  --border-radius: 12px;
+  --border-radius-lg: 20px;
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  --shadow-glow-hot: 0 0 30px rgba(255, 107, 53, 0.3);
+  --shadow-glow-cold: 0 0 30px rgba(79, 195, 247, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--gradient-bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== App Container ===== */
+.app {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(255, 107, 53, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      rgba(79, 195, 247, 0.1) 0%,
+      transparent 50%
+    ),
+    var(--gradient-bg);
+}
+
+/* ===== Loading State ===== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-purple);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== Game Container ===== */
+.game-container {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.title .hot {
+  background: var(--gradient-hot);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: var(--shadow-glow-hot);
+}
+
+.title .or {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 20px;
+  margin: 0 4px;
+}
+
+.title .cold {
+  background: var(--gradient-cold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.round-badge {
+  background: var(--bg-input);
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.round-badge span:first-child {
+  color: var(--text-secondary);
+}
+
+/* ===== Mystery Word ===== */
+.mystery-word-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mystery-word-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    var(--accent-hot) 0deg,
+    var(--accent-purple) 180deg,
+    var(--accent-cold) 360deg
+  );
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ring-glow 3s ease-in-out infinite;
+}
+
+@keyframes ring-glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-glow-hot);
+  }
+  50% {
+    box-shadow: var(--shadow-glow-cold);
+  }
+}
+
+.mystery-word {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text-secondary);
+}
+
+.hint-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== Guess Section ===== */
+.guess-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+#guess-input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#guess-input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.2);
+}
+
+#guess-input::placeholder {
+  color: var(--text-muted);
+}
+
+.guess-btn {
+  background: var(--gradient-purple);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.guess-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(124, 77, 255, 0.4);
+}
+
+.guess-btn:active {
+  transform: translateY(0);
+}
+
+.guess-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.guess-feedback {
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-height: 20px;
+}
+
+.guess-feedback.success {
+  color: var(--accent-success);
+}
+
+.guess-feedback.error {
+  color: var(--accent-hot);
+}
+
+/* ===== Players Section ===== */
+.players-section,
+.scoreboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.players-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.player-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-input);
+  padding: 6px 12px 6px 6px;
+  border-radius: 50px;
+  font-size: 14px;
+}
+
+.player-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gradient-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.player-status {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.player-status.guessed {
+  background: var(--accent-success);
+  border-color: var(--accent-success);
+  color: white;
+}
+
+.join-btn {
+  background: transparent;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 10px 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.join-btn:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+}
+
+.join-btn.joined {
+  border-style: solid;
+  border-color: var(--accent-success);
+  color: var(--accent-success);
+}
+
+/* ===== Scoreboard ===== */
+.scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-input);
+  padding: 10px 14px;
+  border-radius: var(--border-radius);
+}
+
+.score-row .player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-row .guess-word {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.score-row .score {
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-row .score.hot {
+  color: var(--accent-hot);
+}
+
+.score-row .score.warm {
+  color: #ffb74d;
+}
+
+.score-row .score.cool {
+  color: #90caf9;
+}
+
+.score-row .score.cold {
+  color: var(--accent-cold);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== Winner Overlay ===== */
+.winner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.winner-content {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  text-align: center;
+  animation: pop-in 0.4s ease;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.winner-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.winner-content h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  background: var(--gradient-hot);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.winning-word {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-purple);
+  margin: 16px 0;
+}
+
+.next-word-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== Scrollbar ===== */
+.game-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.game-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.game-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .game-container {
+    padding: 16px;
+    border-radius: var(--border-radius);
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .mystery-word-ring {
+    width: 120px;
+    height: 120px;
+  }
+
+  .mystery-word {
+    font-size: 26px;
+  }
+}

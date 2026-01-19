@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hot or Cold</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Loading State -->
+      <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>Connecting to Discord...</p>
+      </div>
+
+      <!-- Main Game Container -->
+      <div id="game" class="game-container hidden">
+        <!-- Header -->
+        <header class="header">
+          <h1 class="title">
+            <span class="hot">HOT</span>
+            <span class="or">or</span>
+            <span class="cold">COLD</span>
+          </h1>
+          <div class="round-badge">
+            <span>Round</span>
+            <span id="round-number">1</span>
+          </div>
+        </header>
+
+        <!-- Mystery Word Display -->
+        <div class="mystery-word-container">
+          <div class="mystery-word-ring">
+            <div class="mystery-word" id="mystery-word">????</div>
+          </div>
+          <p class="hint-text" id="hint-text">Guess the secret word!</p>
+        </div>
+
+        <!-- Guess Input -->
+        <div class="guess-section">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="guess-input"
+              placeholder="Enter your guess..."
+              autocomplete="off"
+              maxlength="30"
+            />
+            <button id="guess-btn" class="guess-btn">GUESS</button>
+          </div>
+          <p id="guess-feedback" class="guess-feedback"></p>
+        </div>
+
+        <!-- Players Section -->
+        <div class="players-section">
+          <h2 class="section-title">PLAYERS</h2>
+          <div id="players-list" class="players-list">
+            <!-- Players will be rendered here -->
+          </div>
+          <button id="join-btn" class="join-btn">Join Game</button>
+        </div>
+
+        <!-- Scoreboard Section -->
+        <div class="scoreboard-section">
+          <h2 class="section-title">SCOREBOARD</h2>
+          <div id="scoreboard" class="scoreboard">
+            <!-- Scores will be rendered here -->
+            <p class="empty-state">Waiting for first round...</p>
+          </div>
+        </div>
+
+        <!-- Winner Overlay -->
+        <div id="winner-overlay" class="winner-overlay hidden">
+          <div class="winner-content">
+            <div class="winner-icon">🎉</div>
+            <h2>Winner!</h2>
+            <p id="winner-name"></p>
+            <p id="winning-word" class="winning-word"></p>
+            <p class="next-word-text">New word starting...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
